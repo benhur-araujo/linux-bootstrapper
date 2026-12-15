@@ -10,15 +10,16 @@ An issue of this repo is filed when it holds three states: assigned to the user,
 
 Read the project ids from the project. Do not write an id in a command.
 
-## Step 1 — Write the issue
+## Step 1: Write the issue
 
-Invoke the `git-ops:git-ops` skill with the Skill tool. It holds the title rule and the body template. Take the triage label from `docs/agents/triage-labels.md`.
+Invoke the `dev-flow:git-conventions` skill with the Skill tool. Its issue rules hold the title rule and the body template.
+Take the triage label from `docs/agents/triage-labels.md`.
 
 For a plan or a list that gives more than one issue, write each one in full before you create any of them, and keep the order the user gave.
 
 Done when each issue has a title, a body per that template, and one triage label.
 
-## Step 2 — Read the project ids
+## Step 2: Read the project ids
 
 Run this one time in the run:
 
@@ -33,7 +34,7 @@ export BACKLOG_OPTION=$(gh project field-list "$PROJECT_NUMBER" --owner "$PROJEC
 
 Done when the three variables hold a value.
 
-## Step 3 — Create each issue
+## Step 3: Create each issue
 
 Write the body to a file, then create the issue. The command prints the issue url:
 
@@ -53,7 +54,7 @@ For an issue that GitHub already holds, take its url and assign it instead: `gh 
 
 Done when each issue of step 1 printed a url.
 
-## Step 4 — Put each issue in the backlog
+## Step 4: Put each issue in the backlog
 
 Run this for each url of step 3:
 
@@ -67,13 +68,13 @@ gh project item-edit --id "$ITEM_ID" --project-id "$PROJECT_ID" \
 
 Done when each issue has an item id.
 
-## Step 5 — Link the related issues
+## Step 5: Link the related issues
 
 When the issues of this run depend on each other or belong to a parent, add the `blocked_by` edges and the sub-issue edges with the endpoints in `docs/agents/issue-tracker.md`.
 
 Done when each dependency and each parent the user named is an edge on GitHub.
 
-## Step 6 — Verify
+## Step 6: Verify
 
 ```bash
 gh project item-list "$PROJECT_NUMBER" --owner "$PROJECT_OWNER" --limit 200 --format json \

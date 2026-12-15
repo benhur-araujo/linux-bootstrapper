@@ -19,7 +19,7 @@ file too.
 | `autoMemoryEnabled` | `false` | Stops the read and write of auto memory files. This decreases the context size. |
 | `theme` | `dark` | Uses the dark color theme. |
 | `editorMode` | `vim` | Uses vim key bindings in the prompt input. |
-| `includeGitInstructions` | `false` | Removes the built-in git instructions and the git status snapshot. The `git-ops` skill gives the git rules. |
+| `includeGitInstructions` | `false` | Removes the built-in git instructions and the git status snapshot. In a repo that enables the `dev-flow` plugin, the `dev-flow:git-conventions` skill gives the git rules. |
 | `disableClaudeAiConnectors` | `true` | Does not load the MCP connectors of your claude.ai account. |
 
 ## Permissions
